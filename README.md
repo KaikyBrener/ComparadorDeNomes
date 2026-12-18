@@ -54,8 +54,8 @@ O score exibido é um percentual inteiro, **truncado** (92,9% aparece como 92%),
 ### Execução
 
 ```bash
-git clone https://github.com/KaikyBrener/comparador-nomes-control-id.git
-cd comparador-nomes-control-id
+git clone https://github.com/KaikyBrener/ComparadorDeNomes.git
+cd ComparadorDeNomes
 
 # 1) Compila o front-end para wwwroot/ (pasta que não vai para o git)
 cd Frontend
@@ -149,3 +149,13 @@ O workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) roda em push na 
 - **O arquivo gerado não é enviado ao dispositivo:** a aplicação só aponta o que remover; a remoção no Control ID é feita por você.
 - **No Render gratuito**, a primeira requisição após inatividade é lenta (veja acima).
 - **Sem autenticação:** quem acessa a URL usa a ferramenta. Em implantação pública, coloque-a atrás de algum controle de acesso (rede interna, proxy com senha etc.), já que as listas contêm dados de pessoas.
+
+## Estado atual
+
+Em uso, com deploy no Render (plano gratuito). Back-end em .NET 10, CI com testes do back e do front e teste de fumaça da imagem Docker. A última alteração na `main` é de 05/11/2026.
+
+## Pendências
+
+1. **Pull requests abertos:** oito do Dependabot (Bootstrap, Sass, jsdom, Vite, TypeScript 7, imagens `dotnet/sdk` e `dotnet/aspnet` 11.0 e `actions/setup-dotnet` 6) e o #1, antigo, com uma versão anterior deste README. As atualizações de patch (Bootstrap, Vite) podem entrar depois do CI; TypeScript 7 e .NET 11 são mudanças de versão maior e pedem teste (o TypeScript foi fixado em 6.x de propósito para o `npm ci` no Docker). O #1 pode ser fechado.
+2. **Acesso:** a ferramenta não tem autenticação e processa nomes de pessoas. A URL pública no Render deveria ficar atrás de algum controle de acesso, como já recomendado em [Limitações conhecidas](#limitações-conhecidas).
+3. Sem licença definida no repositório.
