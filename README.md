@@ -54,8 +54,8 @@ O score exibido é um percentual inteiro, **truncado** (92,9% aparece como 92%),
 ### Execução
 
 ```bash
-git clone https://github.com/KaikyBrener/comparador-nomes-control-id.git
-cd comparador-nomes-control-id
+git clone https://github.com/KaikyBrener/ComparadorDeNomes.git
+cd ComparadorDeNomes
 
 # 1) Compila o front-end para wwwroot/ (pasta que não vai para o git)
 cd Frontend
